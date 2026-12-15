@@ -90,6 +90,22 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
 .skills .tags { margin: 0; }
+.skills dt { align-self: center; }
+
+/* 브랜드 색 배경 + 공식 로고 태그 */
+.tags.brand { gap: 8px; }
+.tags.brand li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--fg, #fff);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.tags.brand img { width: 16px; height: 16px; object-fit: contain; }
 
 footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer p { margin: 0; }
