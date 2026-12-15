@@ -29,7 +29,15 @@ h2 {
 section { padding: 56px 0; border-top: 1px solid var(--line); }
 
 /* 소개 */
-.intro { padding: 96px 0 72px; }
+.intro { display: flex; align-items: center; gap: 48px; padding: 96px 0 72px; }
+.avatar {
+  flex: none;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 6px var(--soft);
+}
 .eyebrow { margin: 0; color: var(--accent); font-weight: 600; }
 .intro h1 { margin: 4px 0 16px; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
 .lead { margin: 0 0 32px; font-size: 1.2rem; color: #333; }
@@ -61,7 +69,8 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 /* 프로젝트 */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .project { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
-.project img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.thumb { overflow: hidden; border-bottom: 1px solid var(--line); }
+.project img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .project .body { padding: 20px; }
 .project h3 { margin: 0 0 8px; font-size: 1.2rem; }
 .project p { margin: 0 0 12px; }
@@ -85,8 +94,25 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer p { margin: 0; }
 
+/* 애니메이션: '동작 줄이기'를 켠 사람과 JS가 꺼진 경우엔 모두 바로 보인다 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .tags li.reveal { transform: scale(.8); transition-duration: .35s; }
+  .js .reveal.in, .js .tags li.reveal.in { opacity: 1; transform: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project:hover img { transform: scale(1.04); }
+}
+
 @media (max-width: 640px) {
-  .intro { padding: 64px 0 48px; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 24px; padding: 64px 0 48px; }
+  .avatar { width: 120px; height: 120px; }
   section { padding: 40px 0; }
   .strengths, .projects { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; gap: 4px; }
