@@ -89,11 +89,10 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .skills { display: grid; grid-template-columns: 120px 1fr; gap: 12px 16px; margin: 0; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
-.skills .tags { margin: 0; }
 .skills dt { align-self: center; }
 
 /* 브랜드 색 배경 + 공식 로고 태그 */
-.tags.brand { gap: 8px; }
+.tags.brand { gap: 8px; margin: 0; }
 .tags.brand li {
   display: inline-flex;
   align-items: center;

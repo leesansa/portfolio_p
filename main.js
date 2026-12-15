@@ -12,7 +12,7 @@ function stagger(elements, stepMs, perRow = Infinity) {
 stagger(document.querySelectorAll('.intro .avatar, .intro-text > *'), 100);
 stagger(document.querySelectorAll('main h2'), 0);
 stagger(document.querySelectorAll('.skills dt'), 0);
-document.querySelectorAll('.skills .tags').forEach((ul) => stagger(ul.children, 40));
+document.querySelectorAll('.tags.brand').forEach((ul) => stagger(ul.children, 40));
 stagger(document.querySelectorAll('.strengths li'), 80, 2);
 stagger(document.querySelectorAll('.project'), 120, 2);
 
