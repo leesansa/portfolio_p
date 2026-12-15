@@ -1,0 +1,94 @@
+:root {
+  --text: #111;
+  --muted: #666;
+  --line: #e6e6e6;
+  --soft: #f5f6f8;
+  --accent: #2f5bea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 0 24px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+a { color: inherit; }
+
+h2 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+}
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+
+/* 소개 */
+.intro { padding: 96px 0 72px; }
+.eyebrow { margin: 0; color: var(--accent); font-weight: 600; }
+.intro h1 { margin: 4px 0 16px; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
+.lead { margin: 0 0 32px; font-size: 1.2rem; color: #333; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.button {
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.ghost { background: none; color: var(--accent); }
+
+/* 강점 */
+.strengths {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.strengths li { padding: 20px; border-radius: 12px; background: var(--soft); color: #333; }
+.strengths strong { display: block; margin-bottom: 6px; color: var(--text); }
+
+/* 프로젝트 */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.project { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.project img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.project .body { padding: 20px; }
+.project h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.project p { margin: 0 0 12px; }
+.meta { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.role { color: var(--muted); font-size: .9rem; }
+
+.actions { display: flex; gap: 16px; margin-bottom: 0 !important; }
+.actions a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.actions a:hover, footer a:hover { text-decoration: underline; }
+
+/* 태그 */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.tags li { padding: 2px 10px; border-radius: 6px; background: var(--soft); font-size: .85rem; }
+
+/* 기술 스택 */
+.skills { display: grid; grid-template-columns: 120px 1fr; gap: 12px 16px; margin: 0; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; }
+.skills .tags { margin: 0; }
+
+footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .intro { padding: 64px 0 48px; }
+  section { padding: 40px 0; }
+  .strengths, .projects { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; gap: 4px; }
+  .skills dd { margin-bottom: 12px; }
+}
