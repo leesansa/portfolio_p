@@ -67,13 +67,11 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .strengths strong { display: block; margin-bottom: 6px; color: var(--text); }
 
 /* 프로젝트: 박스 없이 한 줄에 하나씩 크게. 본문보다 넓게 펼치고, 이미지 위치를 번갈아 둔다 */
-.projects {
-  display: grid;
-  gap: 96px;
+#projects h2, .projects {
   width: min(1200px, calc(100vw - 64px));
-  margin-left: 50%;
-  transform: translateX(-50%);
+  margin-left: calc(50% - min(600px, 50vw - 32px));
 }
+.projects { display: grid; gap: 96px; }
 .project {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -159,7 +157,8 @@ footer p { margin: 0; }
   .avatar { width: 120px; height: 120px; }
   section { padding: 40px 0; }
   .strengths { grid-template-columns: 1fr; }
-  .projects { gap: 56px; width: calc(100vw - 32px); }
+  .projects { gap: 56px; }
+  #projects h2, .projects { width: calc(100vw - 32px); margin-left: calc(50% - 50vw + 16px); }
   .thumb { border-radius: 12px; }
   .detail { grid-template-columns: 1fr; gap: 4px; }
   .detail dd { margin-bottom: 10px; }
