@@ -71,6 +71,17 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
   width: min(1200px, calc(100vw - 64px));
   margin-left: calc(50% - min(600px, 50vw - 32px));
 }
+/* 위쪽 구분선도 넓어진 프로젝트 영역 폭에 맞춘다 */
+#projects { position: relative; border-top: 0; }
+#projects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - min(600px, 50vw - 32px));
+  width: min(1200px, calc(100vw - 64px));
+  height: 1px;
+  background: var(--line);
+}
 .projects { display: grid; gap: 96px; }
 .project {
   display: grid;
@@ -159,6 +170,7 @@ footer p { margin: 0; }
   .strengths { grid-template-columns: 1fr; }
   .projects { gap: 56px; }
   #projects h2, .projects { width: calc(100vw - 32px); margin-left: calc(50% - 50vw + 16px); }
+  #projects::before { width: calc(100vw - 32px); left: calc(50% - 50vw + 16px); }
   .thumb { border-radius: 12px; }
   .detail { grid-template-columns: 1fr; gap: 4px; }
   .detail dd { margin-bottom: 10px; }
