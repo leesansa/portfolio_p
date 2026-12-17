@@ -14,7 +14,7 @@ stagger(document.querySelectorAll('main h2'), 0);
 stagger(document.querySelectorAll('.skills dt'), 0);
 document.querySelectorAll('.tags.brand').forEach((ul) => stagger(ul.children, 40));
 stagger(document.querySelectorAll('.strengths li'), 80, 2);
-stagger(document.querySelectorAll('.project'), 120, 2);
+stagger(document.querySelectorAll('.project'), 0);
 
 const revealed = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
@@ -30,7 +30,7 @@ if ('IntersectionObserver' in window) {
   revealed.forEach((el) => el.classList.add('in'));
 }
 
-// 마우스가 있는 기기에서만: 커서 위치를 따라 카드가 최대 4도 기운다
+// 마우스가 있는 기기에서만: 커서 위치를 따라 가로로 긴 카드가 살짝(최대 1.5도) 기운다
 if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.querySelectorAll('.project').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
@@ -38,7 +38,7 @@ if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
       card.style.transition = 'transform .1s ease-out';
-      card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+      card.style.transform = `perspective(1800px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
     });
     card.addEventListener('pointerleave', () => {
       card.style.transition = 'transform .5s cubic-bezier(.2, .7, .2, 1)';

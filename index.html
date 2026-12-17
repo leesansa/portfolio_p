@@ -65,9 +65,18 @@
           <div class="body">
             <p class="meta">개인 · 2026.11 – 12</p>
             <h3>MyCar Note</h3>
-            <p>내 차와 주행 습관을 등록하면 소모품 교체 시기를 계산해 미리 알려 주는 정비 알림 서비스</p>
-            <p class="role">기획 · 디자인 · 개발 · 배포</p>
-            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Auth.js</li><li>Neon</li><li>Drizzle ORM</li><li>Vercel</li><li>Playwright</li></ul>
+            <p class="summary">차의 소모품 교체 시기를 계산해 미리 알려 주는 정비 알림 서비스</p>
+            <dl class="detail">
+              <dt>담당</dt><dd>기획 · 디자인 · 개발 · 배포</dd>
+              <dt>기술 스택</dt><dd><ul class="tags"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Server Actions</li><li>Auth.js</li><li>Neon (PostgreSQL)</li><li>Drizzle ORM</li><li>Zod</li><li>web-push</li><li>Vercel</li><li>GitHub Actions</li><li>Vitest</li><li>PGlite</li><li>Playwright</li></ul></dd>
+              <dt>주요 구현</dt><dd><ul class="features">
+                <li><strong>교체 시기 계산:</strong> 계기판 실측과 하루 평균 주행으로 오늘 주행거리를 추정하고, 규칙 엔진으로 항목별 상태를 계산 (DB와 분리한 순수 함수로 테스트)</li>
+                <li><strong>웹 푸시 알림:</strong> Vercel Schedules로 매일 09시 발송, <code>dedupe_key</code> 유니크 제약으로 두 번 실행돼도 한 번만 알림</li>
+                <li><strong>주변 장소 지도:</strong> 오피넷 기름값 최저가순 · 반경 선택, 세차장 요금 비교, 기계식 주차장 표시, 낙관적 업데이트 북마크</li>
+                <li><strong>외부 데이터:</strong> 쇼핑인사이트 검색 추이, 구글 뉴스 RSS 차량 소식을 서버에서 캐시하고 실패하면 검색 링크로 대체</li>
+                <li><strong>배포 · 테스트:</strong> 카카오 · Google 로그인, PR마다 Neon DB 브랜치와 프리뷰, 배포 뒤 Playwright 스모크 테스트</li>
+              </ul></dd>
+            </dl>
             <p class="actions"><a href="https://mycar-note.vercel.app" target="_blank" rel="noopener">사이트 보기</a><a href="https://github.com/leesansa/My_Cars" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </article>
@@ -77,9 +86,18 @@
           <div class="body">
             <p class="meta">개인 · 2026.11</p>
             <h3>명조: 워더링 웨이브 리디자인</h3>
-            <p>여러 페이지에 흩어진 게임 정보를 스크롤 한 번으로 볼 수 있게 한 페이지로 모은 리디자인</p>
-            <p class="role">기획 · 디자인 · 개발 · 배포</p>
-            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Neon</li><li>Cloudflare Workers</li></ul>
+            <p class="summary">흩어진 게임 정보를 한 페이지로 모은 공식 사이트 리디자인</p>
+            <dl class="detail">
+              <dt>담당</dt><dd>기획 · 디자인 · 개발 · 배포</dd>
+              <dt>기술 스택</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>vinext</li><li>Neon (PostgreSQL)</li><li>Cloudflare Workers</li><li>Hyperdrive</li><li>GitHub Actions</li></ul></dd>
+              <dt>주요 구현</dt><dd><ul class="features">
+                <li><strong>서버 컴포넌트 데이터 조회:</strong> 공명자 · 세계관 · 일정 · 공지를 <code>Promise.all</code>로 동시에 읽고, 실패하면 <code>error.tsx</code>로 다시 시도 안내</li>
+                <li><strong>한 페이지 구성:</strong> 사이드바 + 섹션별 전체 화면, 스크롤 위치에 따라 지금 보는 섹션 표시, 등장 효과</li>
+                <li><strong>버전 일정 캘린더:</strong> 업데이트 · 픽업 · 이벤트 · 방송 · 콜라보를 줄별로 나눈 배너 캘린더</li>
+                <li><strong>공통 모듈:</strong> 섹션마다 따로 있던 넘기기 코드를 <code>useCycle</code> 훅과 <code>PagerNav</code> 컴포넌트로 통합</li>
+                <li><strong>자동 배포:</strong> main에 push하면 GitHub Actions가 lint · 빌드 뒤 Workers에 배포, Hyperdrive로 DB 연결 풀링</li>
+              </ul></dd>
+            </dl>
             <p class="actions"><a href="https://wuwa-portfolio.fridgeo.workers.dev" target="_blank" rel="noopener">사이트 보기</a><a href="https://github.com/leesansa/game_servise2" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </article>
@@ -89,9 +107,18 @@
           <div class="body">
             <p class="meta">4인 팀 · 2026.11</p>
             <h3>fridgeO</h3>
-            <p>냉장고에 남은 재료를 확인하고, 그 재료로 만들 수 있는 레시피를 골라 주는 서비스</p>
-            <p class="role">맡은 일: 메인 화면, 로그인 · 회원가입, 서버 · DB, 자동 배포</p>
-            <ul class="tags"><li>React</li><li>TanStack Query</li><li>Hono</li><li>Neon</li><li>Cloudflare</li></ul>
+            <p class="summary">냉장고 재료의 유통기한을 관리하고, 있는 재료로 만들 레시피를 추천하는 서비스</p>
+            <dl class="detail">
+              <dt>담당</dt><dd>메인 화면, 알림, 로그인 · 회원가입 · 문자 인증, 서버 · DB, 자동 배포</dd>
+              <dt>기술 스택</dt><dd><ul class="tags"><li>React 19</li><li>React Router</li><li>TanStack Query</li><li>Vite</li><li>Hono</li><li>jose</li><li>Neon (PostgreSQL)</li><li>Drizzle ORM</li><li>Cloudflare Workers · Pages</li><li>GitHub Actions</li></ul></dd>
+              <dt>주요 구현</dt><dd><ul class="features">
+                <li><strong>서버 구축:</strong> API 서버를 Hono로 옮겨 Cloudflare Workers에 올리고, Drizzle ORM으로 Neon DB 스키마 · 마이그레이션 관리</li>
+                <li><strong>데이터 관리:</strong> TanStack Query로 불러오기 · 캐시를 한곳에 모아, 저장한 값이 다른 화면에 늦게 반영되던 문제 해결</li>
+                <li><strong>유통기한 관리:</strong> 재료 사전의 보관 기간으로 기한 자동 입력, 임박순 정렬과 D-day, 5일 이하 알림</li>
+                <li><strong>레시피 추천:</strong> 내 냉장고 재료와 많이 겹치는 레시피부터 추천하고 준비물을 자동 체크</li>
+                <li><strong>자동 배포:</strong> main에 push하면 GitHub Actions가 lint · 테스트 뒤 화면은 Pages, 서버는 Workers에 배포</li>
+              </ul></dd>
+            </dl>
             <p class="actions"><a href="https://fridgeo.pages.dev" target="_blank" rel="noopener">사이트 보기</a><a href="https://github.com/leesansa/fridgeO" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </article>
@@ -101,9 +128,17 @@
           <div class="body">
             <p class="meta">4인 팀</p>
             <h3>Re:Rail</h3>
-            <p>불편하고 오래된 코레일 홈페이지를 더 쓰기 편하게 바꾼 리디자인</p>
-            <p class="role">맡은 일: 예매 시간표 · 역 선택 지도, Git 관리</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p class="summary">코레일 홈페이지를 더 쓰기 편하게 바꾼 리디자인</p>
+            <dl class="detail">
+              <dt>담당</dt><dd>예매 시간표 · 역 선택 지도, Git 관리</dd>
+              <dt>기술 스택</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li><li>GitHub Pages</li></ul></dd>
+              <dt>주요 구현</dt><dd><ul class="features">
+                <li><strong>역 선택 지도:</strong> 비트 마스크와 좌표 백분율 변환으로 정확한 클릭 판정과 화면 크기 대응</li>
+                <li><strong>예매 시간표:</strong> 출발일보다 이른 도착일을 고를 수 없게 날짜 선택 제한</li>
+                <li><strong>인원 선택 팝업:</strong> 연결이 끊겨 있던 JS 파일을 정리해 팝업과 인원 체크 연동</li>
+                <li><strong>협업:</strong> 팀 저장소의 Git 관리와 코드 병합 담당</li>
+              </ul></dd>
+            </dl>
             <p class="actions"><a href="https://leesansa.github.io/re_rail/" target="_blank" rel="noopener">사이트 보기</a><a href="https://github.com/leesansa/re_rail" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </article>
@@ -113,9 +148,18 @@
           <div class="body">
             <p class="meta">개인 · 2026.09 – 10</p>
             <h3>게임 사이트 리디자인</h3>
-            <p>움직이는 요소가 많은 게임 홈페이지를 라이브러리 없이 HTML, CSS, JavaScript만으로 다시 만든 퍼블리싱</p>
-            <p class="role">디자인 · 퍼블리싱</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li></ul>
+            <p class="summary">게임 홈페이지 8개 화면을 라이브러리 없이 다시 만든 퍼블리싱</p>
+            <dl class="detail">
+              <dt>담당</dt><dd>디자인 · 퍼블리싱</dd>
+              <dt>기술 스택</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li><li>GitHub Pages</li></ul></dd>
+              <dt>주요 구현</dt><dd><ul class="features">
+                <li><strong>CSS만으로 만든 동작:</strong> 라디오 버튼과 CSS 애니메이션으로 자동 슬라이드 · 직업 탭 구현 (JavaScript 없음)</li>
+                <li><strong>무한 영상 슬라이드:</strong> 앞뒤 카드를 복제해 끊김 없이 넘기고, 키보드 조작과 유튜브 바로 재생 지원</li>
+                <li><strong>스크롤 연동:</strong> 지금 보는 마을을 목록에 자동 표시, 팝업 하나에 마을별 내용을 바꿔 끼우기</li>
+                <li><strong>던전 가이드 검색:</strong> 띄어쓰기 · 대소문자 무시 검색, 분류 필터, 주소의 <code>#id</code>로 펼친 채 열기</li>
+                <li><strong>반응형 · 접근성:</strong> 1200px · 800px 기준 배치 변경, '동작 줄이기' 설정 시 애니메이션 끄기</li>
+              </ul></dd>
+            </dl>
             <p class="actions"><a href="https://leesansa.github.io/game_servise/" target="_blank" rel="noopener">사이트 보기</a><a href="https://github.com/leesansa/game_servise" target="_blank" rel="noopener">GitHub</a></p>
           </div>
         </article>
